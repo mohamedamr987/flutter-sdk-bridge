@@ -18,6 +18,8 @@ class IOSThemeConfigurations {
   String? buttonFontColorDark;
   String? titleFontColor;
   String? titleFontColorDark;
+  String? backButtonColor;
+  String? backButtonColorDark;
   String? backgroundColor;
   String? backgroundColorDark;
   String? placeholderColor;
@@ -30,7 +32,6 @@ class IOSThemeConfigurations {
   String? titleFont;
   String? inputFieldBackgroundColor;
   String? inputFieldBackgroundColorDark;
-
 
   IOSThemeConfigurations({
     this.logoImage,
@@ -50,6 +51,8 @@ class IOSThemeConfigurations {
     this.buttonFontColorDark,
     this.titleFontColor,
     this.titleFontColorDark,
+    this.backButtonColor,
+    this.backButtonColorDark,
     this.backgroundColor,
     this.backgroundColorDark,
     this.placeholderColor,
@@ -93,6 +96,9 @@ extension IOSThemeConfigurationsExtension on IOSThemeConfigurations {
       pt_ios_title_font_color: this.titleFontColor,
       pt_ios_title_font_color_dark: this.titleFontColorDark,
 
+      pt_ios_back_button_color: this.backButtonColor,
+      pt_ios_back_button_color_dark: this.backButtonColorDark,
+
       pt_ios_background_color: this.backgroundColor,
       pt_ios_background_color_dark: this.backgroundColorDark,
 
@@ -106,7 +112,7 @@ extension IOSThemeConfigurationsExtension on IOSThemeConfigurations {
       pt_ios_button_font: this.buttonFont,
       pt_ios_title_font: this.titleFont,
       pt_ios_input_background_color: this.inputFieldBackgroundColor,
-      pt_ios_input_background_color_dark: this.inputFieldBackgroundColorDark
+      pt_ios_input_background_color_dark: this.inputFieldBackgroundColorDark,
     };
   }
 }

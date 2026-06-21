@@ -405,6 +405,11 @@ public class SwiftFlutterPaymentSDKBridgePlugin: NSObject, FlutterPlugin {
         if let colorHex = dictionary[pt_ios_title_font_color + "\(isDark ? "_dark" : "")"] as? String {
             theme.titleFontColor = UIColor(hex: colorHex)
         }
+        if let colorHex = dictionary[pt_ios_back_button_color + "\(isDark ? "_dark" : "")"] as? String {
+            theme.backButtonColor = UIColor(hex: colorHex)
+        } else if let colorHex = dictionary[pt_ios_title_font_color + "\(isDark ? "_dark" : "")"] as? String {
+            theme.backButtonColor = UIColor(hex: colorHex)
+        }
         if let fontName = dictionary[pt_ios_title_font] as? String {
             theme.titleFont = UIFont.init(name: fontName, size: 16)
         }

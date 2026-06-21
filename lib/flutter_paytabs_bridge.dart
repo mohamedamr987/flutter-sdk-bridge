@@ -91,6 +91,9 @@ const String pt_ios_button_font_color_dark = 'pt_ios_button_font_color_dark';
 const String pt_ios_title_font_color = 'pt_ios_title_font_color';
 const String pt_ios_title_font_color_dark = 'pt_ios_title_font_color_dark';
 
+const String pt_ios_back_button_color = 'pt_ios_back_button_color';
+const String pt_ios_back_button_color_dark = 'pt_ios_back_button_color_dark';
+
 const String pt_ios_background_color = 'pt_ios_background_color';
 const String pt_ios_background_color_dark = 'pt_ios_background_color_dark';
 
@@ -126,11 +129,14 @@ const String pt_block_if_no_response = "pt_block_if_no_response";
 
 class FlutterPaytabsBridge {
   static Future<dynamic> startCardPayment(
-      PaymentSdkConfigurationDetails arg, void eventsCallBack(dynamic)) async {
+    PaymentSdkConfigurationDetails arg,
+    void eventsCallBack(dynamic),
+  ) async {
     arg.samsungPayToken = null;
     MethodChannel localChannel = MethodChannel('flutter_paytabs_bridge');
-    EventChannel localStream =
-        const EventChannel('flutter_paytabs_bridge_stream');
+    EventChannel localStream = const EventChannel(
+      'flutter_paytabs_bridge_stream',
+    );
     localStream.receiveBroadcastStream().listen(eventsCallBack);
     var logoImage = arg.iOSThemeConfigurations?.logoImage ?? "";
     if (logoImage != "") {
@@ -140,16 +146,18 @@ class FlutterPaytabsBridge {
   }
 
   static Future<void> startTokenizedCardPayment(
-      PaymentSdkConfigurationDetails arg,
-      String token,
-      String transactionRef,
-      void Function(dynamic) eventsCallBack) async {
+    PaymentSdkConfigurationDetails arg,
+    String token,
+    String transactionRef,
+    void Function(dynamic) eventsCallBack,
+  ) async {
     final completer = Completer<void>();
 
     arg.samsungPayToken = null;
     MethodChannel localChannel = MethodChannel('flutter_paytabs_bridge');
-    EventChannel localStream =
-        const EventChannel('flutter_paytabs_bridge_stream');
+    EventChannel localStream = const EventChannel(
+      'flutter_paytabs_bridge_stream',
+    );
 
     StreamSubscription<dynamic>? subscription;
     subscription = localStream.receiveBroadcastStream().listen((event) {
@@ -182,14 +190,16 @@ class FlutterPaytabsBridge {
   }
 
   static Future<dynamic> start3DSecureTokenizedCardPayment(
-      PaymentSdkConfigurationDetails arg,
-      PaymentSDKSavedCardInfo paymentSDKSavedCardInfo,
-      String token,
-      void eventsCallBack(dynamic)) async {
+    PaymentSdkConfigurationDetails arg,
+    PaymentSDKSavedCardInfo paymentSDKSavedCardInfo,
+    String token,
+    void eventsCallBack(dynamic),
+  ) async {
     arg.samsungPayToken = null;
     MethodChannel localChannel = MethodChannel('flutter_paytabs_bridge');
-    EventChannel localStream =
-        const EventChannel('flutter_paytabs_bridge_stream');
+    EventChannel localStream = const EventChannel(
+      'flutter_paytabs_bridge_stream',
+    );
     localStream.receiveBroadcastStream().listen(eventsCallBack);
     var logoImage = arg.iOSThemeConfigurations?.logoImage ?? "";
     if (logoImage != "") {
@@ -199,17 +209,21 @@ class FlutterPaytabsBridge {
     argsMap["token"] = token;
     argsMap["paymentSDKSavedCardInfo"] = paymentSDKSavedCardInfo.map;
     return await localChannel.invokeMethod(
-        'start3DSecureTokenizedCardPayment', argsMap);
+      'start3DSecureTokenizedCardPayment',
+      argsMap,
+    );
   }
 
   static Future<dynamic> queryTransaction(
-      PaymentSdkConfigurationDetails arg,
-      PaymentSDKQueryConfiguration paymentSDKQueryConfiguration,
-      void eventsCallBack(dynamic)) async {
+    PaymentSdkConfigurationDetails arg,
+    PaymentSDKQueryConfiguration paymentSDKQueryConfiguration,
+    void eventsCallBack(dynamic),
+  ) async {
     arg.samsungPayToken = null;
     MethodChannel localChannel = MethodChannel('flutter_paytabs_bridge');
-    EventChannel localStream =
-        const EventChannel('flutter_paytabs_bridge_stream');
+    EventChannel localStream = const EventChannel(
+      'flutter_paytabs_bridge_stream',
+    );
     localStream.receiveBroadcastStream().listen(eventsCallBack);
     var logoImage = arg.iOSThemeConfigurations?.logoImage ?? "";
     if (logoImage != "") {
@@ -222,8 +236,9 @@ class FlutterPaytabsBridge {
 
   static Future<dynamic> cancelPayment(void eventsCallBack(dynamic)) async {
     MethodChannel localChannel = MethodChannel('flutter_paytabs_bridge');
-    EventChannel localStream =
-        const EventChannel('flutter_paytabs_bridge_stream');
+    EventChannel localStream = const EventChannel(
+      'flutter_paytabs_bridge_stream',
+    );
     localStream.receiveBroadcastStream().listen(eventsCallBack);
     return await localChannel.invokeMethod('cancelPayment');
   }
@@ -239,37 +254,47 @@ class FlutterPaytabsBridge {
 
   static Future<void> writeToFile(ByteData data, String path) {
     final buffer = data.buffer;
-    return new File(path).writeAsBytes(
-        buffer.asUint8List(data.offsetInBytes, data.lengthInBytes));
+    return new File(
+      path,
+    ).writeAsBytes(buffer.asUint8List(data.offsetInBytes, data.lengthInBytes));
   }
 
   static Future<dynamic> startAlternativePaymentMethod(
-      PaymentSdkConfigurationDetails arg, void eventsCallBack(dynamic)) async {
+    PaymentSdkConfigurationDetails arg,
+    void eventsCallBack(dynamic),
+  ) async {
     arg.samsungPayToken = null;
     MethodChannel localChannel = MethodChannel('flutter_paytabs_bridge');
-    EventChannel localStream =
-        const EventChannel('flutter_paytabs_bridge_stream');
+    EventChannel localStream = const EventChannel(
+      'flutter_paytabs_bridge_stream',
+    );
     localStream.receiveBroadcastStream().listen(eventsCallBack);
     return await localChannel.invokeMethod('startApmsPayment', arg.map);
   }
 
   static Future<dynamic> startSamsungPayPayment(
-      PaymentSdkConfigurationDetails arg, void eventsCallBack(dynamic)) async {
+    PaymentSdkConfigurationDetails arg,
+    void eventsCallBack(dynamic),
+  ) async {
     MethodChannel localChannel = MethodChannel('flutter_paytabs_bridge');
-    EventChannel localStream =
-        const EventChannel('flutter_paytabs_bridge_stream');
+    EventChannel localStream = const EventChannel(
+      'flutter_paytabs_bridge_stream',
+    );
     localStream.receiveBroadcastStream().listen(eventsCallBack);
     return await localChannel.invokeMethod('startSamsungPayPayment', arg.map);
   }
 
   static Future<dynamic> startApplePayPayment(
-      PaymentSdkConfigurationDetails arg, void eventsCallBack(dynamic)) async {
+    PaymentSdkConfigurationDetails arg,
+    void eventsCallBack(dynamic),
+  ) async {
     if (!Platform.isIOS) {
       return null;
     }
     MethodChannel localChannel = MethodChannel('flutter_paytabs_bridge');
-    EventChannel localStream =
-        const EventChannel('flutter_paytabs_bridge_stream');
+    EventChannel localStream = const EventChannel(
+      'flutter_paytabs_bridge_stream',
+    );
     localStream.receiveBroadcastStream().listen(eventsCallBack);
     return await localChannel.invokeMethod('startApplePayPayment', arg.map);
   }
